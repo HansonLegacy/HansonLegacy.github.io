@@ -5,7 +5,6 @@ selected: true
 pub: "AAAI Conference on Artificial Intelligence"
 pub_date: "2027"
 pub_last: " · Accepted"
-equal_contribution_label: Co-first authors
 authors:
   - "Jiaxuan Li*"
   - "Ruiheng Zhang*"
