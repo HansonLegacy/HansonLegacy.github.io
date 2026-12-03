@@ -2,6 +2,7 @@
 title: "SMI-DSA: Distance-Scheduled Context Fusion and Motion State Guidance for Sparse-Sampling DSA Frame Interpolation"
 date: 2027-01-01
 selected: true
+cover: /assets/images/covers/smi-dsa.gif
 pub: "AAAI Conference on Artificial Intelligence"
 pub_date: "2027"
 pub_last: " · Accepted"
