@@ -6,13 +6,27 @@
         <h2 id="go-heading" class="h5">Go</h2>
         {{ go.intro | markdownify }}
         {% if go.photos.size > 0 %}
-        <div class="row">
-            {% for photo in go.photos %}
-            <figure class="col-sm-6 mb-3">
-                <img class="img-fluid w-100 rounded-sm" src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
-                {% if photo.caption %}<figcaption class="small text-muted mt-2">{{ photo.caption | escape }}</figcaption>{% endif %}
-            </figure>
-            {% endfor %}
+        {% assign go_captions = go.photos | map: "caption" | compact %}
+        <div id="go-carousel" class="carousel slide mx-auto"{% if go.photos.size > 1 %} role="group" aria-roledescription="carousel" aria-label="Go photos"{% endif %}>
+            <div id="go-carousel-slides" class="carousel-inner"{% if go.photos.size > 1 %} aria-live="polite"{% endif %}>
+                {% for photo in go.photos %}
+                <div class="carousel-item{% if forloop.first %} active{% endif %}"{% if go.photos.size > 1 %} role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}"{% endif %}>
+                    <figure class="mb-0">
+                        <img class="go-carousel-image rounded-sm" src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" width="1707" height="1280" decoding="async"{% unless forloop.first %} fetchpriority="low"{% endunless %}>
+                        {% if go_captions.size > 0 %}
+                        <figcaption class="go-carousel-caption small text-muted text-center mt-2"{% unless photo.caption %} aria-hidden="true"{% endunless %}>{{ photo.caption | escape }}</figcaption>
+                        {% endif %}
+                    </figure>
+                </div>
+                {% endfor %}
+            </div>
+            {% if go.photos.size > 1 %}
+            <div class="go-carousel-controls mt-3 text-center" hidden>
+                <button type="button" class="btn btn-sm btn-outline-secondary mx-1" data-target="#go-carousel" data-slide="prev" aria-controls="go-carousel-slides" aria-label="Previous Go photo">Previous</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary mx-1" data-go-carousel-playback aria-controls="go-carousel-slides" aria-label="Play Go photo rotation">Play</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary mx-1" data-target="#go-carousel" data-slide="next" aria-controls="go-carousel-slides" aria-label="Next Go photo">Next</button>
+            </div>
+            {% endif %}
         </div>
         {% endif %}
     </div>

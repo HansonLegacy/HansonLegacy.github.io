@@ -1,5 +1,43 @@
 // aHR0cHM6Ly9naXRodWIuY29tL2x1b3N0MjYvYWNhZGVtaWMtaG9tZXBhZ2U=
 $(function () {
+    const carousel = document.getElementById('go-carousel');
+    const controls = carousel?.querySelector('.go-carousel-controls');
+    if (!controls || typeof $.fn.carousel !== 'function') {
+        return;
+    }
+
+    const playback = controls.querySelector('[data-go-carousel-playback]');
+    const slides = document.getElementById('go-carousel-slides');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const $carousel = $(carousel).carousel({ interval: 4500, wrap: true });
+    let playing = false;
+
+    function setPlaying(enabled) {
+        playing = enabled;
+        const action = playing ? 'Pause' : 'Play';
+        playback.textContent = action;
+        playback.setAttribute('aria-label', `${action} Go photo rotation`);
+        slides.setAttribute('aria-live', playing ? 'off' : 'polite');
+        $carousel.carousel(playing ? 'cycle' : 'pause');
+    }
+
+    playback.addEventListener('click', () => setPlaying(!playing));
+    carousel.addEventListener('focusin', (event) => {
+        if (playing && event.target.matches(':focus-visible')) {
+            setPlaying(false);
+        }
+    });
+    reducedMotion.addEventListener('change', (event) => {
+        if (event.matches) {
+            setPlaying(false);
+        }
+    });
+
+    setPlaying(!reducedMotion.matches);
+    controls.hidden = false;
+});
+
+$(function () {
     lazyLoadOptions = {
         scrollDirection: 'vertical',
         effect: 'fadeIn',

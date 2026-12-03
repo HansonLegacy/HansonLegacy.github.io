@@ -3,7 +3,27 @@ go:
     I play Go at the amateur 5-dan level, and Lee Sedol is my favorite player. At Ocean
     University of China, I captained the Board and Tabletop Games Association’s Go team
     in 2023–2024 and served as the association’s president in 2024–2025. I’m always up for a game!
-  photos: []
+  photos:
+    - image: /assets/images/interests/go/university-go-invitational-2024.jpg
+      alt: "Participants onstage at the 2024 University Go Invitational"
+      caption: "2024 University Go Invitational"
+    - image: /assets/images/interests/go/go-event-certificates.jpg
+      alt: "Go players posing together with certificates in front of an event display"
+    - image: /assets/images/interests/go/club-go-board.jpg
+      alt: "Club members posing behind a Go board and stone bowls"
+    - image: /assets/images/interests/go/club-fans-and-boards.jpg
+      alt: "Club members holding fans behind a table set with Go boards"
+    - image: /assets/images/interests/go/go-event-lineup.jpg
+      alt: "A lineup of Go players under a red event banner"
+    - image: /assets/images/interests/go/lecture-hall-group.jpg
+      alt: "Go club group photo in a lecture hall"
+    - image: /assets/images/interests/go/club-outdoor-group.jpg
+      alt: "Go club members posing together outside a building"
+    - image: /assets/images/interests/go/club-dinner.jpg
+      alt: "Club members gathered around a dinner table"
+    - image: /assets/images/interests/go/go-board-cake.jpg
+      alt: "A cake decorated as a Go board with black and white stones"
+      caption: "A Go-board cake at a club gathering"
 
 records:
   intro: |

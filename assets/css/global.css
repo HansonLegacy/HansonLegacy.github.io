@@ -78,6 +78,32 @@ h1, h2, h3, h4, h5, h6,
     scroll-margin-top: 5rem;
 }
 
+#go-carousel {
+    max-width: 43rem;
+}
+
+.go-carousel-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1707 / 1280;
+    object-fit: contain;
+    background-color: #f8f9fa;
+}
+
+.go-carousel-caption {
+    min-height: 1.5em;
+}
+
+#go-carousel .go-carousel-controls button {
+    border-radius: 0.2rem;
+}
+
+#go-carousel .go-carousel-controls button:focus-visible {
+    outline: 2px solid #0056b3;
+    outline-offset: 2px;
+}
+
 .record-cover {
     width: 5rem;
     height: 5rem;
@@ -186,6 +212,7 @@ div.lazy {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    #go-carousel .carousel-item,
     .carousel-indicators button {
         transition: none;
     }
