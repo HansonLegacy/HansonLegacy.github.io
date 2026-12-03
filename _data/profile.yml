@@ -11,22 +11,24 @@ email: kite_hanson@163.com
 
 short_bio: |
   I am a master’s student at Wuhan University, advised by Huangxuan Zhao.
+  I am a member of the [SIGMA Group](https://sigma.whu.edu.cn/) led by Bo Du.
 
   My research interests are in **trustworthy medical image generation and understanding**.
+
+  I play Go at the amateur 5-dan level, and my favorite player is Lee Sedol.
+  As an undergraduate, I served as president of the Board and Tabletop Games Association
+  at Ocean University of China. I also enjoy music across genres and collect physical editions of albums.
 
 education:
   - name: Ocean University of China
     position: Mathematics and Applied Mathematics
     date: 2022–2026
-    detail: "First five semesters: GPA 3.75/4.00, rank 7/125 (top 5.6%)."
+    detail: "GPA 3.75/4.00, rank 7/125 (top 5.6%)."
 
 awards:
   - name: First-Class Comprehensive Scholarship
-    date: 2023–2024
-  - name: Second-Class Comprehensive Scholarship
-    date: 2022–2023
-  - name: Outstanding Student
-    date: 2022–2023
+    date: 2023–2025
+  - name: Outstanding Graduate
 
 # cv_link: /assets/files/cv.pdf
 # gscholar: https://scholar.google.com/citations?user=YOUR_ID
