@@ -82,6 +82,10 @@ h1, h2, h3, h4, h5, h6,
     max-width: 43rem;
 }
 
+.go-carousel-stage {
+    overflow: visible;
+}
+
 .go-carousel-image {
     display: block;
     width: 100%;
@@ -89,10 +93,70 @@ h1, h2, h3, h4, h5, h6,
     aspect-ratio: 1707 / 1280;
     object-fit: contain;
     background-color: #f8f9fa;
+    border-radius: 0.6rem;
+    box-shadow: 0 0.3rem 0.9rem rgba(28, 37, 49, 0.15);
 }
 
 .go-carousel-caption {
     min-height: 1.5em;
+}
+
+#go-carousel.go-carousel-ready .go-carousel-stage {
+    display: grid;
+    padding-inline: 9%;
+}
+
+#go-carousel.go-carousel-ready .carousel-item {
+    display: block;
+    float: none;
+    grid-area: 1 / 1;
+    margin: 0;
+    pointer-events: none;
+}
+
+#go-carousel.go-carousel-ready .carousel-item:not(.active) .go-carousel-caption {
+    visibility: hidden;
+}
+
+#go-carousel.go-carousel-ready .go-carousel-image {
+    opacity: 0;
+    transform: perspective(800px) translateX(0) rotateY(0deg) scale(0.87);
+    transition: transform 280ms ease, opacity 220ms ease;
+}
+
+#go-carousel.go-carousel-ready .go-carousel-previous,
+#go-carousel.go-carousel-ready .go-carousel-next {
+    z-index: 1;
+}
+
+#go-carousel.go-carousel-ready .go-carousel-previous .go-carousel-image {
+    opacity: 0.82;
+    transform: perspective(800px) translateX(-15%) rotateY(14deg) scale(0.90);
+}
+
+#go-carousel.go-carousel-ready .go-carousel-next .go-carousel-image {
+    opacity: 0.82;
+    transform: perspective(800px) translateX(15%) rotateY(-14deg) scale(0.90);
+}
+
+#go-carousel.go-carousel-ready .carousel-item.active {
+    z-index: 2;
+    pointer-events: auto;
+}
+
+#go-carousel.go-carousel-ready .carousel-item.active .go-carousel-image {
+    opacity: 1;
+    transform: perspective(800px) translateX(0) rotateY(0deg) scale(1);
+}
+
+.go-carousel-toolbar {
+    gap: 0.4rem;
+}
+
+.go-carousel-count {
+    min-width: 2.8rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 #go-carousel .go-carousel-controls button {
@@ -212,7 +276,7 @@ div.lazy {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #go-carousel .carousel-item,
+    #go-carousel.go-carousel-ready .go-carousel-image,
     .carousel-indicators button {
         transition: none;
     }

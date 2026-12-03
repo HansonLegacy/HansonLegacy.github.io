@@ -7,10 +7,23 @@ $(function () {
     }
 
     const playback = controls.querySelector('[data-go-carousel-playback]');
+    const count = controls.querySelector('[data-go-carousel-count]');
     const slides = document.getElementById('go-carousel-slides');
+    const items = Array.from(slides.querySelectorAll('.carousel-item'));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const $carousel = $(carousel).carousel({ interval: 4500, wrap: true });
     let playing = false;
+
+    function updateStack(index) {
+        const previous = (index + items.length - 1) % items.length;
+        const next = (index + 1) % items.length;
+        items.forEach((item, itemIndex) => {
+            item.classList.toggle('go-carousel-previous', itemIndex === previous);
+            item.classList.toggle('go-carousel-next', itemIndex === next);
+            item.setAttribute('aria-hidden', String(itemIndex !== index));
+        });
+        count.textContent = `${index + 1} / ${items.length}`;
+    }
 
     function setPlaying(enabled) {
         playing = enabled;
@@ -33,6 +46,9 @@ $(function () {
         }
     });
 
+    $carousel.on('slid.bs.carousel', (event) => updateStack(event.to));
+    updateStack(0);
+    carousel.classList.add('go-carousel-ready');
     setPlaying(!reducedMotion.matches);
     controls.hidden = false;
 });
