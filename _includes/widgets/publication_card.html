@@ -1,0 +1,10 @@
+{% assign publications = include.publications %}
+<div class="my-3 p-0 bg-white shadow-sm rounded-xl">
+    <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom border-gray p-3">
+        <h2 class="h6 mb-0">{{ include.title | default: "Selected Publications" }}</h2>
+        <a class="small" href="{{ '/publications/' | relative_url }}">All publications</a>
+    </div>
+    {% for item in publications limit:include.limit %}
+        {% include widgets/publication_item.html item=item first=false last=false %}
+    {% endfor %}
+</div>

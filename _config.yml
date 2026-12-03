@@ -1,0 +1,13 @@
+url: "https://hansonlegacy.github.io"
+baseurl: ""
+markdown: kramdown
+
+collections:
+  - publications
+  - news
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE

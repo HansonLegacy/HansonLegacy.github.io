@@ -1,0 +1,52 @@
+{% assign profile = site.data.profile %}
+<div class="sticky-top" style="top: 80px">
+    <div class="card border-0 shadow-sm bg-white text-center">
+        <div class="card-body px-3 p-lg-4">
+            {% if profile.portrait_url %}
+            <img src="{{ profile.portrait_url | relative_url }}" class="profile-portrait mb-3" alt="{{ profile.primary_name | escape }}">
+            {% if profile.portrait_caption %}
+            <p class="small text-muted">{{ profile.portrait_caption }}</p>
+            {% endif %}
+            {% elsif profile.initials %}
+            <div class="profile-initials mx-auto mb-3" aria-hidden="true">{{ profile.initials }}</div>
+            {% endif %}
+
+            <h1 class="h4 mb-2">{{ profile.primary_name }}</h1>
+            {% if profile.secondary_name %}
+            <p lang="zh-CN" class="mb-2">{{ profile.secondary_name }}</p>
+            {% endif %}
+
+            <ul class="list-unstyled small text-muted mb-0">
+                {% for position in profile.positions %}
+                <li class="mb-1">{{ position.name }}</li>
+                {% endfor %}
+            </ul>
+
+            {% if profile.email %}
+            <a class="profile-email small d-block mt-3" href="mailto:{{ profile.email | escape }}">{{ profile.email }}</a>
+            {% endif %}
+
+            {% if profile.gscholar or profile.github or profile.linkedin or profile.orcid %}
+            <ul class="list-inline small mb-0 mt-2">
+                {% if profile.gscholar %}
+                {% if profile.gscholar contains '://' %}
+                    {% assign gscholar_url = profile.gscholar %}
+                {% else %}
+                    {% assign gscholar_url = 'https://scholar.google.com/citations?user=' | append: profile.gscholar %}
+                {% endif %}
+                <li class="list-inline-item"><a href="{{ gscholar_url | escape }}">Google Scholar</a></li>
+                {% endif %}
+                {% if profile.github %}
+                <li class="list-inline-item"><a href="https://github.com/{{ profile.github }}">GitHub</a></li>
+                {% endif %}
+                {% if profile.linkedin %}
+                <li class="list-inline-item"><a href="https://www.linkedin.com/in/{{ profile.linkedin }}">LinkedIn</a></li>
+                {% endif %}
+                {% if profile.orcid %}
+                <li class="list-inline-item"><a href="https://orcid.org/{{ profile.orcid }}">ORCID</a></li>
+                {% endif %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+</div>

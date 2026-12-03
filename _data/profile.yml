@@ -1,0 +1,32 @@
+primary_name: Jiaxuan Li
+secondary_name: 李嘉轩
+navbar_name: Jiaxuan Li
+portrait_url: /assets/images/photos/portrait.jpg
+
+positions:
+  - name: Master’s Student
+  - name: Wuhan University
+
+email: kite_hanson@163.com
+
+short_bio: |
+  I am a master’s student at Wuhan University, advised by Huangxuan Zhao.
+
+  My research interests are in **trustworthy medical image generation and understanding**.
+
+education:
+  - name: Ocean University of China
+    position: Mathematics and Applied Mathematics
+    date: 2022–2026
+    detail: "First five semesters: GPA 3.75/4.00, rank 7/125 (top 5.6%)."
+
+awards:
+  - name: First-Class Comprehensive Scholarship
+    date: 2023–2024
+  - name: Second-Class Comprehensive Scholarship
+    date: 2022–2023
+  - name: Outstanding Student
+    date: 2022–2023
+
+# cv_link: /assets/files/cv.pdf
+# gscholar: https://scholar.google.com/citations?user=YOUR_ID
