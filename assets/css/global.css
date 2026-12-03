@@ -73,6 +73,17 @@ h1, h2, h3, h4, h5, h6,
     max-width: 128px;
 }
 
+#go,
+#records {
+    scroll-margin-top: 5rem;
+}
+
+.record-cover {
+    width: 5rem;
+    height: 5rem;
+    object-fit: contain;
+}
+
 .abstract-body {
     min-height: 100px;
 }

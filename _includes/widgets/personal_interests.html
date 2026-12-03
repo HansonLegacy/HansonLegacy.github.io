@@ -1,0 +1,42 @@
+{% assign go = site.data.interests.go %}
+{% assign records = site.data.interests.records %}
+
+<section id="go" aria-labelledby="go-heading" class="card border-0 shadow-sm bg-white mt-3">
+    <div class="card-body px-4 py-3">
+        <h2 id="go-heading" class="h5">Go</h2>
+        {{ go.intro | markdownify }}
+        {% if go.photos.size > 0 %}
+        <div class="row">
+            {% for photo in go.photos %}
+            <figure class="col-sm-6 mb-3">
+                <img class="img-fluid w-100 rounded-sm" src="{{ photo.image | relative_url }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async">
+                {% if photo.caption %}<figcaption class="small text-muted mt-2">{{ photo.caption | escape }}</figcaption>{% endif %}
+            </figure>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section id="records" aria-labelledby="records-heading" class="card border-0 shadow-sm bg-white mt-3">
+    <div class="card-body px-4 py-3">
+        <h2 id="records-heading" class="h5">Record Collection</h2>
+        {{ records.intro | markdownify }}
+        {% if records.albums.size > 0 %}
+        <ul class="row list-unstyled mb-0">
+            {% for album in records.albums %}
+            <li class="col-lg-6 mb-3">
+                <article class="d-flex align-items-start">
+                    {% if album.cover %}<img class="record-cover flex-shrink-0 mr-3 rounded-sm" src="{{ album.cover | relative_url }}" alt="" loading="lazy" decoding="async">{% endif %}
+                    <div>
+                        <h3 class="h6 mb-1">{{ album.title | escape }}</h3>
+                        <p class="small text-muted mb-1">{{ album.artist | escape }}{% if album.year %} · {{ album.year }}{% endif %}</p>
+                        {% if album.description %}<div class="small">{{ album.description | markdownify }}</div>{% endif %}
+                    </div>
+                </article>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    </div>
+</section>
