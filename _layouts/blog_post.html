@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="blog-post card border-0 shadow-sm bg-white mx-auto">
+    <div class="card-body p-4 p-md-5">
+        <a class="d-inline-block small mb-4" href="{{ '/' | relative_url }}#blog">&larr; Back to Blog</a>
+        <header class="mb-4">
+            <h1 class="h2 mb-2">{{ page.title | escape }}</h1>
+            <time class="small text-muted" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%b %-d, %Y' }}</time>
+        </header>
+        <div class="blog-post-content">
+            {{ content }}
+        </div>
+    </div>
+</article>

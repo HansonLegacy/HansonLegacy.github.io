@@ -9,6 +9,7 @@
 | 姓名、单位、邮箱、简介、教育经历和学术链接 | `_data/profile.yml` |
 | 头像、简历和论文配图 | `assets/`，上传文件后在对应配置中填入路径 |
 | 论文 | 在 `_publications/` 添加 Markdown 文件 |
+| 博文 | 在 `_posts/` 添加 `YYYY-MM-DD-标题.md`，使用 `blog_post` 布局 |
 | 围棋照片、唱片和介绍 | `_data/interests.yml`，图片上传至 `assets/images/interests/` |
 | 动态 | 在 `_news/` 添加 Markdown 文件 |
 | 导航和首页栏目开关 | `_data/navigation.yml` 和 `_data/display.yml` |

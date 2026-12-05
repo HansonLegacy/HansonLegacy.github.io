@@ -1,0 +1,13 @@
+<section id="blog" aria-labelledby="blog-heading" class="card border-0 shadow-sm bg-white mt-3">
+    <div class="card-body px-4 py-3">
+        <h2 id="blog-heading" class="h5 mb-3">Blog</h2>
+        <ul class="list-unstyled mb-0">
+            {% for post in site.posts %}
+            <li class="d-flex flex-column flex-sm-row align-items-sm-baseline justify-content-between{% unless forloop.first %} border-top mt-2 pt-2{% endunless %}">
+                <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+                <time class="small text-muted text-nowrap ml-sm-3" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
