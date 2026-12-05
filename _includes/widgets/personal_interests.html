@@ -31,6 +31,9 @@
             </div>
             {% endif %}
         </div>
+        {% if go.gallery_caption %}
+        <p class="small text-muted text-center mt-2 mb-0">{{ go.gallery_caption | escape }}</p>
+        {% endif %}
         {% endif %}
     </div>
 </section>

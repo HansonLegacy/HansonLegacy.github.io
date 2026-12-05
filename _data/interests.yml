@@ -1,8 +1,14 @@
 go:
   intro: |
-    I play Go at the amateur 5-dan level, and Lee Sedol is my favorite player. At Ocean
-    University of China, I captained the Board and Tabletop Games Association’s Go team
-    in 2023–2024 and served as the association’s president in 2024–2025. I’m always up for a game!
+    I started playing Go at the age of nine, and it has since become an integral part of my life.
+    Perhaps the most valuable lesson I have learned from Go is that **passion** and **focus** make a good player —
+    in the game, in research, and in life.
+
+    During my time at OUC, I served as president of the university's Board Games Club,
+    where I shared unforgettable moments with fellow enthusiasts. Those years remain among the fondest memories of my life.
+
+    I’m always up for a game!
+  gallery_caption: My Club and Me
   photos:
     - image: /assets/images/interests/go/university-go-invitational-2024.jpg
       alt: "Participants onstage at the 2024 University Go Invitational"
