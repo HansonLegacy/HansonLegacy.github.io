@@ -1,7 +1,7 @@
 ---
 layout: blog_post
 title: "After AI Cracked the Riemann Hypothesis — Why Do We Still Do Research?"
-date: 2026-11-21 00:00:00 +0800
+date: 2026-11-21
 permalink: /blog/after-ai-cracked-the-riemann-hypothesis/
 ---
 
